@@ -1,0 +1,158 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\T}{\mathbb T}\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\cj}[1]{\overline{#1}}\newcommand{\n}[1]{\|#1\|^2}
+\title[Rigidity of complete sets of MUBs]{Rigidity of complete sets of mutually unbiased bases\\ from relative difference sets}
+\author{Yudai Kobayashi}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+The known complete sets of mutually unbiased bases (MUBs) in $\C^d$ include those obtained from abelian relative difference sets with parameters $(d,d,d,1)$, or equivalently from projective planes with a certain abelian collineation group of order $d^2$. We prove that every such complete set is infinitesimally rigid: up to equivalence it is an isolated point in the space of all complete sets of MUBs. The $d^2$ vectors outside the standard basis form a toric $2$-design, and for $d=2$ and $d\ge7$ they are rigid already as a $2$-design. For $d=3,4,5$ this fails, and we give explicit continuous families of $2$-designs. For $d=3$ one family joins the MUBs with a counterexample of Iosue, Mooney, Ehrenberg and Gorshkov to a conjecture of Zhu.
+\end{abstract}
+\maketitle
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+\section{Introduction}
+Two orthonormal bases of $\C^d$ are \emph{mutually unbiased} if $|\langle x,y\rangle|^2=1/d$ for $x$ in the first and $y$ in the second. There are at most $d+1$ mutually unbiased bases, and $d+1$ are known to exist only if $d$ is a prime power; for $d=6$ the question is open (see the survey~\cite{MW26}). Godsil and Roy~\cite{GR09} obtain complete sets from $(d,d,d,1)$ relative difference sets. Such difference sets come from planar functions and commutative semifields, among others, and correspond to projective planes.
+
+Iosue, Mooney, Ehrenberg and Gorshkov~\cite{IMEG24} describe complete sets of MUBs by \emph{projective toric $2$-designs}: finite subsets $X$ of $\T^d/\T$ over which the monomials $z_az_b\cj{z_cz_e}$ have the same averages as over the whole torus. They conjecture (\cite{IMEG24}, Conjecture~4.9) that the design of a complete set of MUBs must be a group. Our results are a local form of this conjecture (Corollary~\ref{c:near}). The proofs use the method by which the rigidity of the equiangular tight frames of $d^2-d+1$ vectors from planar difference sets was proved in~\cite{Kob26}.
+
+\subsection*{What was known}
+For $d\le5$ all sets of MUBs are classified (Brierley, Weigert and Bengtsson~\cite{BWB10}). For a prime $d$ the known complete sets are isolated; Goyeneche and G\'omez~\cite{GG15} derive this from Haagerup's finiteness theorem for cyclic $p$-roots. On the other hand there are sets of fewer than $d+1$ MUBs with free parameters~\cite{GG15}. We found no result on isolation for prime powers $d\ge8$ which are not primes, and no earlier version of Theorems~\ref{B} and~\ref{C}, after a search that did not include MathSciNet or zbMATH.
+
+
+\section{Setting}
+$G$ is an abelian group of order $d^2$, $N\le G$ has order $d$, and $D=\{g_1,\dots,g_d\}$ is a $(d,d,d,1)$ relative difference set: every element of $G\setminus N$ is $g_k-g_a$ for exactly one $(k,a)$, and no nonzero element of $N$ is. $D$ is a transversal of $N$; let $H=G/N$ and $h_k=g_k+N$. For $\psi\in\widehat G$ put $s_\psi=\sum_k\psi(g_k)$. Then $|s_\psi|^2=d$ if $\psi\notin N^\perp$, and $s_\psi=0$ if $1\ne\psi\in N^\perp$. The $d^2$ points $z_\chi=(\chi(g_k))_k\in\T^d/\T$ form a toric $2$-design $X_D$, and with the standard basis after division by $\sqrt d$ they are a complete set of MUBs~\cite{GR09}. The bases are the cosets of $N^\perp$ in $\widehat G$.
+
+Deform: $R_{k\chi}(\varepsilon)=\chi(g_k)e^{i\varepsilon\theta_k(\chi)}$, $\theta_k(\chi)=\sum_xt_k(x)\chi(x)$. The deformation is \emph{trivial} if $\theta_k(\chi)=\alpha_k+\beta(\chi)$, i.e.\ if $t(x)$ is constant in $k$ for each $x\neq0$. All first-order conditions below split into conditions for each $t=t(x)$, $x\ne0$, which are real, so take $t\in\R^d$ and, subtracting a constant, $\sum t_k=0$. Put $S=(G\setminus N)\cup\{0\}$, $F(0)=0$, $F(g_k-g_a)=t_k-t_a$, and extend $F$ by $0$ to $N$.
+
+\begin{lemma}\label{l:lin}
+\textup{(a)} $X_D$ stays a toric $2$-design to first order iff for every $x\ne0$: $F(z)=F(z+x)$ whenever $z,z+x\in S$.
+\textup{(b)} The values $|\langle z_\chi,z_{\chi'}\rangle|^2=d$, $\chi^{-1}\chi'\notin N^\perp$, are kept to first order iff for every $x\ne0$ the extended $F$ is constant on the cosets of $L=\langle x\rangle$ in $G$.
+\end{lemma}
+\begin{proof}
+(a) The design condition is $\sum_\chi z_az_b\cj{z_cz_e}=0$ for $\{a,b\}\neq\{c,e\}$. Its derivative says that $t_a+t_b=t_c+t_e$ for the frequency $\pm x$, $x=g_a+g_b-g_c-g_e=(g_a-g_c)-(g_e-g_b)$, that is $F(z)=F(z')$ for $z=g_a-g_c$, $z'=g_e-g_b$, $z-z'=x$. (If $\{a,b\}=\{c,e\}$ then $x=0$; the converse holds as $D$ is a relative difference set.)
+(b) With $T_\psi=\sum t_k\psi(g_k)$ we have $\widehat F(\psi)=\sum_zF(z)\psi(z)=2i\im(\cj{s_\psi}T_\psi)$. The condition is $\widehat F(\psi)=0$ for $\psi\notin N^\perp$, $\psi(x)\ne1$; for $\psi\in N^\perp$ it holds automatically, as $s_\psi=0$ or $T_\psi=0$.
+\end{proof}
+
+Notation: $L=\langle x\rangle$, $m=|L\cap N|$, $r$ the order of $\bar x=x+N$ in $H$, so $|L|=mr$ and $r\mid d$. $P_c$ is the sum of $t_k$ over $g_k$ in a coset $c$ of $L$, $S_C$ the sum of $t$ over a coset $C$ of $\langle\bar x\rangle$ in $H$, and $p=\max_c|D\cap c|$. Differences of elements of $D\cap c$ are distinct, not in $N$, and have distinct images in $H$; so
+\begin{equation}\label{p}p(p-1)\le|L|-m,\qquad p\le r .\end{equation}
+Let $\mathcal P$ be the orthogonal projection of functions on $G$ to $L$-invariant functions. As $\|F\|^2=2d\n t$, $|\widehat F(\psi)|^2\le4d|T_\psi|^2$ for $\psi\notin N^\perp$ and $\widehat F=0$ on $N^\perp$, Parseval gives
+\begin{equation}\label{up}
+\|\mathcal PF\|^2\le\frac4d\Bigl(\sum_{L^\perp}|T_\psi|^2-\sum_{L^\perp\cap N^\perp}|T_\psi|^2\Bigr)=\frac{4d}{|L|}\sum_cP_c^2-\frac4r\sum_CS_C^2 ,\qquad \sum_c P_c^2\le p\n t .
+\end{equation}
+
+\section{Results}
+\begin{theorem}\label{A}
+Let $D$ be a $(d,d,d,1)$-RDS in an abelian group, $d\ge2$. The complete set of MUBs of $D$ is infinitesimally rigid: a first-order change of phases which keeps $|\langle z_\chi,z_{\chi'}\rangle|^2=d$ for all pairs from different bases is trivial.
+\end{theorem}
+\begin{corollary}\label{c:near}
+A complete set of MUBs sufficiently close to that of $D$ is unitarily equivalent to it, up to the phases of the vectors. In particular a non-group complete set of MUBs (a counterexample to Conjecture~4.9 of~\cite{IMEG24}) is never a small deformation of one from an RDS.
+\end{corollary}
+\begin{proof}
+Move the basis near the standard one to the standard one by a unitary near $1$; the other vectors are then flat, so given by phases. The set of phase matrices satisfying the equations lies near $R$ in a manifold tangent to the kernel (implicit function theorem), which by Theorem~\ref{A} is the orbit under row and column phases.
+\end{proof}
+
+\begin{theorem}\label{B}
+Let $D$ be a $(d,d,d,1)$-RDS in an abelian group with $d=2$ or $d\ge7$. Then $X_D$ is infinitesimally rigid as a toric $2$-design. So every toric $2$-design of $d^2$ points sufficiently close to $X_D$ is a translate of $X_D$, and satisfies the MUB condition.
+\end{theorem}
+\begin{theorem}\label{C}
+For $d=3,4,5$ and the RDS $\{(h,h^2)\}\subset\mathbb F_d^2$ $(d=3,5)$, $D\subset\Z_4^2$ $(d=4)$, the design $X_D$ lies in explicit continuous families of toric $2$-designs of $d^2$ points which are not MUBs. With $x=g_1-g_2$ and $j$ defined by $\chi(x)=e^{2\pi ij/r}$ $(r=3,4,5)$, multiply the coordinates of $z_\chi$ by
+\begin{itemize}
+\item $d=3$: $(1,1,e^{i\beta_j})$, $\beta\in\R^3$ arbitrary;
+\item $d=4$: $(1,1,e^{i\beta_j},e^{-i\beta_j})$, $(\beta_0,\beta_1,\beta_2,\beta_3)=(b,-b,-b,b)$, $b$ arbitrary;
+\item $d=5$: $e^{i\beta_j}$ at the elements $g_1,g_2$, $e^{-i\beta_j}$ at the two elements $g_k,g_l$ with $g_k-g_l=2x$, and $1$ at the fifth; $\beta\in\R^5$ arbitrary.
+\end{itemize}
+For $d=3$ the family is $\{(1,\omega^j,\alpha_j\omega^l):j,l\in\Z_3\}$, $\omega=e^{2\pi i/3}$, $|\alpha_j|=1$. It contains the MUBs and also the design of the Sidon set $\{0,1,3\}\subset\Z_9$, which is the counterexample of~\textup{\cite[Example~4.5]{IMEG24}} to Zhu's conjecture~\textup{\cite{Zhu15}} that a $2$-design of $d(d+1)$ equally weighted vectors is a complete set of MUBs.
+\end{theorem}
+Together with the simplex design (the standard basis) Theorem~\ref{C} gives continuous families of complex projective $2$-designs of $d(d+1)$ vectors in $\C^d$, $d=3,4,5$, through a complete set of MUBs.
+
+\section{Proof of Theorem \ref{A}}
+Let $t\neq0$. By Lemma~\ref{l:lin}(b) $F=\mathcal PF$.
+
+\emph{$x\in N$.} Then $r=1$, $S_C=t_k$, $P_c\in\{0,t_k\}$, and \eqref{up} reads $2d\le\frac{4d}{|L|}-4$, impossible for $|L|\ge2$.
+
+\emph{$x\notin N$.} $F=0$ on $L+N$, so $t$ is constant on the cosets of $\langle\bar x\rangle$, and $\sum S_C^2=r\n t$. By \eqref{up}, $2d+4\le4dp/|L|$, so $p>|L|/2=mr/2$. By \eqref{p} $p\le r$, so $m=1$ and $p(p-1)\le r-1$. For even $r$ we get $p\ge\frac r2+1$ and $(\frac r2+1)\frac r2\le r-1$, false. For odd $r$, $p\ge\frac{r+1}2$ gives $r=3$, $p=2$.
+
+Let $r=|L|=3$. The only coset with two elements of $D$ is that of $g_1,g_2$ with, after renumbering, $x=g_1-g_2$. Let $h_3=h_1+\bar x$. Then $t_1=t_2=t_3=\tau$ and $\sum P_c^2=\n t+2\tau^2$, so \eqref{up} gives $(\frac{2d}3+4)\n t\le\frac{8d}3\tau^2$. Hence $\tau\neq0$, say $\tau=1$, and $\n t<4$, $\sum_{k\ge4}t_k^2<1$. (For $d=3$ this contradicts $\sum t_k=0$ already.)
+
+\emph{Counting argument.} For $a\ge4$ let $y=g_1-g_a$. The class of $y+x$ in $H$ is $h_3-h_a\neq0$, so $y+x=g_k-g_b$ with $k\ne b$, and
+\begin{equation}\label{count}t_k-t_b=1-t_a .\end{equation}
+\begin{itemize}
+\item $k$ determines $a$: $g_a-g_b=g_1+x-g_k$. If this is $0$ then $g_k-g_1=x=g_1-g_2$, so $k=1$ and $x=0$. Otherwise it is an element with at most one representation.
+\item $k\ne1$, as otherwise $g_a-g_b=x$, $a=1$; and $k\neq2$, as otherwise $g_a-g_b=2x=-x$, $a=2$. So $k$ runs through all indices except $1$, $2$ and one more, $q$.
+\item Each $b$ occurs at most twice: if $(k,a)$ and $(k',a')$ have the same $b$ then $g_k+g_a=g_{k'}+g_{a'}$, so $g_k-g_{a'}=g_{k'}-g_a$ and $a=a'$, or $k=a'$ and $k'=a$.
+\end{itemize}
+Now sum \eqref{count} over $a\ge4$: $\sum_at_a=-3$, $\sum_a t_k=-2-t_q$, so $\sum_at_{b(a)}=-(d+2)-t_q$. The terms with $b\le3$, or $q=3$, only help: $d+2\le\sum_{j\ge4}w_j(-t_j)$, where $w$ is the sum of a vector with entries in $\{0,1,2\}$ and sum at most $d-3$, and at most one unit vector. So $\|w\|\le\sqrt{2(d-3)}+1$, and $d+2<\sqrt{2(d-3)}+1$, a contradiction. \qed
+
+\section{Proof of Theorem \ref{B}}
+Rigidity implies the statement on nearby designs as before. For $d=2$ one has $G=\Z_4$, $D=\{0,1\}$ and $F(x)=F(0)$ gives $t_1=t_2$ for $x=\pm1$; the case $x\in N$ is as follows.
+
+\emph{$x\in N$.} Cosets of $L$ are contained in $N$ or disjoint from it, so $F$ is constant on all cosets of $L$ and the proof of Theorem~\ref{A} applies. From now on $x\notin N$. $F$ is constant on the cosets of $L$ not in $L+N$. Let $F_1$ be the restriction of $F$ to $(L+N)\setminus N$ and $F_0=F-F_1$, so $F_0=\mathcal PF_0$ and $\|\mathcal PF\|^2=\|F_0\|^2+\|\mathcal PF_1\|^2$. For $j=1,\dots,r-1$ the values of $F$ on the class $j\bar x$ are the $t(h)-t(h-j\bar x)$, $h\in H$ (we write $t(h_k)=t_k$). Hence
+\begin{equation}\label{F1}\|F_1\|^2=\sum_{j=1}^{r-1}\sum_h(t(h)-t(h-j\bar x))^2=2r\n t-2\sum_CS_C^2 .\end{equation}
+
+\subsection*{$d$ even} Then $d=2^b$, $G\cong\Z_4^b$, $N=2G$ (Ganley~\cite{Ganley76}, Jungnickel~\cite{Jung87}). So $r=m=2$, $|L|=4$. By \eqref{p} $p\le2$; only $\pm x$ in $L$ are differences of $D$, so exactly one coset of $L$ contains two elements of $D$, say $x=g_1-g_2$. As $0,x\in S$, $t_1=t_2=\tau$. So $\sum P_c^2=\n t+2\tau^2$. For $n\in N$, $F(n-x)=-F(-n+x)=-F(n+x)$, so $\mathcal PF_1=0$. By \eqref{up}, \eqref{F1}
+\[2d\n t-4\n t+2\textstyle\sum S_C^2\le d(\n t+2\tau^2)-2\sum S_C^2,\quad\text{so}\quad (d-4)\n t+4\sum S_C^2\le2d\tau^2 .\]
+As $h_1-h_2=\bar x$, $\sum S_C^2\ge4\tau^2$, and $\n t\ge2\tau^2$; so $2d-8+16\le2d$ if $\tau\ne0$, false. So $\tau=0$ and, for $d>4$, $t=0$.
+
+\subsection*{$d$ odd, $r<d$} Then $r\le d/3$, $r\ge3$.
+
+\emph{$m\ge2$}, so $m\ge3$. By \eqref{up}, \eqref{F1}: $2(d-r)\n t+(2+\frac4r)\sum S_C^2\le\frac{4d}{mr}\sum P_c^2\le\frac{4dp}{mr}\n t$. So $\frac43d\le4dp/(mr)$, $p\ge mr/3$, and $p\le r$ gives $m=3$, $p=r$; \eqref{p} gives $r(r-1)\le3(r-1)$, $r=3$. Now $2(d-3)\le\frac{4d}3$ gives $d=9$ with equality everywhere: $S_C=0$ for all $C$, $\sum P_c^2=3\n t$. So $t$ is constant on $D\cap c$ if $|D\cap c|=3$ and $0$ on the other elements. But the three elements of $D\cap c$ fill a coset $C$ of $\langle\bar x\rangle$, and $S_C=0$ gives $t=0$.
+
+\emph{$m=1$.} For $n\in N$ the points $n+x,\dots,n+(r-1)x$ lie in $S$, so $F$ has on them one value $c(n)$, and $F(n)=0$. So $\|F_1-\mathcal PF_1\|^2=\frac{r-1}r\n c$, where $\n c=\sum_h(t(h)-t(h-\bar x))^2\le4\n t$, and
+\begin{equation}\label{m1}2d\n t-\frac{r-1}r\n c+\frac4r\sum S_C^2\le\frac{4d}r\sum P_c^2 .\end{equation}
+If $t\ne0$, then $2d-4<4dp/r$, $p>\frac r2-\frac rd\ge\frac r2-\frac13$, so $p\ge\frac{r+1}2$, and \eqref{p} gives $r=3$, $p=2$. Number so that $x=g_1-g_2$, $h_3=h_1+\bar x$. As $0,x\in S$, $t_1=t_2=\tau$; put $\sigma=t_3$, $\rho=\sum_{k\ge3}t_k^2$. Here $\n c=3\n t-\sum S_C^2$ and $\sum P_c^2=\n t+2\tau^2$, so \eqref{m1} becomes
+\[\bigl(\tfrac{2d}3-2\bigr)(\rho+2\tau^2)+2(2\tau+\sigma)^2\le\tfrac{8d}3\tau^2 .\]
+So $\tau\ne0$, say $\tau=1$, and $\rho\le\frac{2(d+3)}{d-3}$: $\rho\le4$ for $d=9$, $\rho\le3$ for $d\ge15$. The counting argument in the proof of Theorem~\ref{A} applies to $a\ge4$ without change, as $y$ and $y+x$ are in $S$. Here $\sum_at_a=-2-\sigma$, $\sum_at_k=-2-t_q$, $q\ge3$, so $\sum_at_{b(a)}=-(d+1)-\sigma-t_q$, and
+\[d+1\le\sum_{j\ge3}w_j(-t_j),\qquad w=\mu+e_3+e_q,\]
+with $\mu_j\in\{0,1,2\}$, $\sum\mu_j\le d-3$. For $d\ge15$, $\|w\|\sqrt\rho\le(\sqrt{2(d-3)}+2)\sqrt3<d+1$. For $d=9$, $\|w\|^2=\|\mu\|^2+2(\mu_3+\mu_q)+\|e_3+e_q\|^2\le12+8+4=24$ and $\sqrt{24\cdot4}<10$. A contradiction.
+
+\subsection*{$d$ odd, $r=d$} $H$ is cyclic and $L+N=G$.
+
+\emph{$m=1$.} There is one $C$, $S_C=0$. All rows $j$ of \eqref{F1} are equal, so $\n c=\frac{2d}{d-1}\n t$ and \eqref{m1} is $\sum P_c^2\ge\frac{d-1}2\n t$. So $p\ge\frac{d-1}2$, and $p(p-1)\le d-1$ gives $d\le7$. For $d=7$, $p=3$ and equality holds. The six differences of three elements in one coset are all of $L\setminus0$, so only one coset contains three elements of $D$; equality forces $t$ to be constant on them and $0$ elsewhere, and $\sum t_k=0$ gives $t=0$.
+
+\emph{$m>1$.} By Blokhuis, Jungnickel and Schmidt~\cite{BJS02} $d=\ell^b$, $\ell$ prime, and $G$ has $\ell$-rank at least $b+1$. As $G/N$ is cyclic, $N$ has rank $\ge b$, so $N\cong\Z_\ell^b$, $|L\cap N|=\ell$ and $x$ has order $\ell^{b+1}$, the exponent of $G$. So $G\cong\Z_{\ell^{b+1}}\times K$ with $|K|=\ell^{b-1}$ has rank at most $b$, a contradiction. \qed
+
+\section{Proof of Theorem \ref{C}}
+The rotation depends only on $j$. For a relation $q=e_a+e_b-e_c-e_e\ne0$ with group element $g=g_a+g_b-g_c-g_e\neq0$ the sum of $\chi(g)$ over the $\chi$ with given $j$ is $0$ unless $g\in L$. So only relations with $g=ix\in L\setminus0$ matter, and the condition is $\sum_je^{2\pi iij/r}e^{i\langle q,\alpha(j)\rangle}=0$. Up to sign these relations are:
+
+$d=3$: $e_1-e_2$, $2e_1-2e_2$. Neither involves the third coordinate.
+
+$d=4$ ($D$ numbered so that $h_3-h_4=\bar x$): $e_1-e_2$, $2e_1-2e_2$, $2e_1-e_3-e_4$, $2e_2-e_3-e_4$, $e_1+e_2-e_3-e_4$, on which the rotation $(0,0,\beta,-\beta)$ vanishes, and $2e_3-2e_4$ with $i=2$, where the condition is $e^{4i\beta_0}-e^{4i\beta_1}+e^{4i\beta_2}-e^{4i\beta_3}=0$; it holds for $(b,-b,-b,b)$.
+
+$d=5$ (the relations with coefficients in the order $g_1,g_2,g_3,g_4,g_5$, $g_3-g_5=2x$): $(1,-1,0,0,0)$, $(2,-2,0,0,0)$, $(0,0,1,0,-1)$, $(0,0,2,0,-2)$, $(1,-1,\mp1,0,\pm1)$, $(0,1,0,-2,1)$, $(0,1,1,-2,0)$, $(1,0,0,-2,1)$, $(1,0,1,-2,0)$. All are orthogonal to $(1,1,-1,0,-1)$.
+
+The family is nontrivial for small non-constant $\beta$, so by Theorem~\ref{A} it leaves the MUBs. For $d=3$, $\Z_9$: $(1,\zeta^k,\zeta^{3k})$, $\zeta=e^{2\pi i/9}$; $\zeta^{3k}=\omega^k$ and for given $k\bmod3$ the second coordinate runs through $\zeta^k\{1,\omega,\omega^2\}$. \qed
+
+\section{Remarks for difference sets with $\lambda>1$}
+\begin{proposition}
+Let $D$ be a $(v,k,\lambda)$ difference set in an abelian group $A$ and $t\in\R^D$. The phase change $\theta_k(\chi)=\operatorname{Re}(c\,t_k\chi(x))$ of the harmonic ETF is a first-order deformation (for all $c$) iff $F(z)=\sum_{g_k-g_a=z}(t_k-t_a)$ is constant on the cosets of $\langle x\rangle$. If $D$ contains a coset $c$ of a subgroup $L\neq0$, $D\ne c$, the ETF is not rigid: multiplying the coordinates in $c$ by $e^{i\beta(\chi|_L)}$, $\beta$ any function on $\widehat L$, gives ETFs.
+\end{proposition}
+\begin{proof}
+The first statement is the proof of Lemma~\ref{l:lin}(b). For the second, $\sum_{g\in c}\cj{\chi(g)}\chi'(g)$ is $0$ if $\chi|_L\ne\chi'|_L$, and otherwise the phases cancel.
+\end{proof}
+The equiangular tight frames of $(v,k,1)$ difference sets are rigid~\cite{Kob26}. Containing a coset is sufficient but not necessary for a first-order deformation (e.g.\ $(15,7,3)$, $x$ of order $15$; computed).
+
+\section{Computations}
+The proofs of Theorems~\ref{A}, \ref{B} and~\ref{C} do not use a computer. The program \texttt{code/check.py} computes the kernels of the conditions in Lemma~\ref{l:lin} for $d=2,3,4,5,7,8,9,11,13$. The non-trivial part has dimension $0$ for the MUB conditions, and for the $2$-design conditions it has dimension $6,12,20$ for $d=3,4,5$ and $0$ otherwise. The program also checks the families of Theorem~\ref{C} at random parameters.
+
+\begin{thebibliography}{99}
+\bibitem{BJS02} A.~Blokhuis, D.~Jungnickel and B.~Schmidt, \emph{Proof of the prime power conjecture for projective planes of order $n$ with abelian collineation groups of order $n^2$}, Proc.\ Amer.\ Math.\ Soc.\ 130 (2002), 1473--1476.
+\bibitem{BWB10} S.~Brierley, S.~Weigert and I.~Bengtsson, \emph{All mutually unbiased bases in dimensions two to five}, Quantum Inf.\ Comput.\ 10 (2010), 803--820; arXiv:0907.4097.
+\bibitem{Ganley76} M.~J.~Ganley, \emph{On a paper of Dembowski and Ostrom}, Arch.\ Math.\ 27 (1976), 93--98.
+\bibitem{GR09} C.~Godsil and A.~Roy, \emph{Equiangular lines, mutually unbiased bases, and spin models}, European J.\ Combin.\ 30 (2009), 246--262; arXiv:quant-ph/0511004.
+\bibitem{GG15} D.~Goyeneche and S.~G\'omez, \emph{Mutually unbiased bases with free parameters}, Phys.\ Rev.\ A 92 (2015), 062325; arXiv:1506.08283.
+\bibitem{IMEG24} J.~T.~Iosue, T.~C.~Mooney, A.~Ehrenberg and A.~V.~Gorshkov, \emph{Projective toric designs, quantum state designs, and mutually unbiased bases}, Quantum 8 (2024), 1546; arXiv:2311.13479.
+\bibitem{Jung87} D.~Jungnickel, \emph{On a theorem of Ganley}, Graphs Combin.\ 3 (1987), 141--143.
+\bibitem{Kob26} Y.~Kobayashi, \emph{Do $d^2-d+1$ equiangular vectors in $\C^d$ force a projective plane of order $d-1$?}, 2026, \url{https://github.com/yudaikobayashi/equiangular-tight-frames-projective-planes}.
+\bibitem{MW26} D.~McNulty and S.~Weigert, \emph{Mutually unbiased bases in composite dimensions -- a review}, Quantum 10 (2026), 2051; arXiv:2410.23997.
+\bibitem{Zhu15} H.~Zhu, \emph{Mutually unbiased bases as minimal Clifford covariant 2-designs}, Phys.\ Rev.\ A 91 (2015), 060301.
+\end{thebibliography}
+\end{document}

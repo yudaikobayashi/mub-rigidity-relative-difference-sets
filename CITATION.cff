@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "Rigidity of complete sets of mutually unbiased bases from relative difference sets"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+date-released: 2026-12-23
+url: "https://github.com/yudaikobayashi/mub-rigidity-relative-difference-sets"
+abstract: "Every complete set of mutually unbiased bases obtained from an abelian (d,d,d,1) relative difference set is infinitesimally rigid. For d=2 and d>=7 the corresponding toric 2-design is rigid as a 2-design; for d=3,4,5 it lies in explicit continuous families. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+license: CC-BY-4.0

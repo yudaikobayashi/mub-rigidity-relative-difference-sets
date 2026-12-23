@@ -1,0 +1,12 @@
+d=2: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 0
+d=3: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 6
+d=4: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 12
+d=5: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 20
+d=7: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 0
+d=8: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 0
+d=9: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 0
+d=11: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 0
+d=13: non-trivial kernel dimension, MUB conditions 0, 2-design conditions 0
+d=3: family, max moment error 4.7e-16; squared inner products off by up to 1.25 from the MUB values 0, 3
+d=4: family, max moment error 6.0e-16; squared inner products off by up to 1.40 from the MUB values 0, 4
+d=5: family, max moment error 9.3e-16; squared inner products off by up to 2.44 from the MUB values 0, 5
