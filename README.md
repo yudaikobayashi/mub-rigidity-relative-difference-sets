@@ -12,8 +12,11 @@ abelian group. Such difference sets correspond to projective planes of order d w
 
 The results are a local form of Conjecture 4.9 of Iosue, Mooney, Ehrenberg and Gorshkov
 ([arXiv:2311.13479](https://arxiv.org/abs/2311.13479)), that the toric design of a complete set of MUBs must be a group.
-Known before: the classification for d ≤ 5, and isolation for prime d. We found no earlier result for the other prime powers in the literature
-we searched; the search did not include MathSciNet, zbMATH, Google Scholar or the book of Kostrikin and Tiep on orthogonal decompositions.
+Known before: uniqueness of complete sets for d ≤ 5 (Kostrikin and Tiep 1994, as reported by Boykin, Sitharam, Tiep and Wocjan,
+[arXiv:quant-ph/0506089](https://arxiv.org/abs/quant-ph/0506089), Theorems 6.4 and 6.5; classification of all sets by Brierley, Weigert and Bengtsson),
+uniqueness of complete sets with irreducible symmetry group for d ≠ 27 (ibid., Theorem 6.3), and isolation for prime d. We found no earlier result for the other prime powers in the literature
+we searched; the search did not include MathSciNet, zbMATH, Google Scholar or the full text of the book of Kostrikin and Tiep
+on orthogonal decompositions.
 The word rigidity is used in a different sense by Nietert, Szilágyi and Weiner ([arXiv:1907.02469](https://arxiv.org/abs/1907.02469)) and
 Matolcsi and Weiner ([arXiv:2112.00090](https://arxiv.org/abs/2112.00090)); they do not treat deformations.
 
